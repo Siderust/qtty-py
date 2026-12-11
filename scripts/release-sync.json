@@ -1,0 +1,16 @@
+{
+  "fields": [
+    {
+      "path": "pyproject.toml",
+      "pattern": "^version\\s*=\\s*\"(?P<version>\\d+\\.\\d+\\.\\d+)\"$"
+    }
+  ],
+  "cargo_locks": [
+    {
+      "path": "tests/fixtures/bridge_consumer/Cargo.lock",
+      "packages": [
+        "qtty-py"
+      ]
+    }
+  ]
+}
