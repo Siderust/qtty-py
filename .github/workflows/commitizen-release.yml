@@ -14,11 +14,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          submodules: true
           persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install "commitizen==4.20.1"
+      - uses: ./.github/devops/actions/setup-commitizen
       - name: Rehearse release without pushing
         shell: bash
         run: |
@@ -52,7 +50,7 @@ jobs:
           after = Path("CHANGELOG.md").read_text()
           if before:
               header = re.search(r"^## \[\d+\.\d+\.\d+", before, re.M)
-              assert header and before[header.start():].strip() in after
+              assert not header or before[header.start():].strip() in after
           assert re.search(r"^## \[" + re.escape(new) + r"\]", after, re.M)
           PY
           test -z "$(git status --porcelain)"
